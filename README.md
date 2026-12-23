@@ -12,8 +12,10 @@ rtl/            AES-128 core (Verilog)
   encryption.v          key expansion + 10 rounds
   decryption.v          inverse rounds with the same key
   key_expasion.v        round keys
-  round.v, last_round.v                 one encryption round, final round (no MixColumns)
+  round.v               one encryption round
+  last_round.v          final round (no MixColumns)
   sub_bytes.v, sbox.v, shift_rows.v, mix_column.v
+                        the four AES steps
   inverse_*.v           the inverse steps used by decryption
 board/          Basys 3 top level
   aes_uart_top.v        UART + 64-byte RX FIFO + control FSM + LEDs around AES_TOP
@@ -108,14 +110,14 @@ Press **btnC**, then type or paste a key and a plain text as 32 hex characters e
 
 - Simulation: both FIPS-197 vectors pass, cipher text and decrypted text, `ALL TESTS PASSED (0 errors)` ([`results/tb_output.txt`](results/tb_output.txt)).
 
-| Vector | Key | Plain text | Cipher text |
+| FIPS-197 | Key | Plain text | Cipher text |
 |---|---|---|---|
-| FIPS-197 C.1 | `000102030405060708090a0b0c0d0e0f` | `00112233445566778899aabbccddeeff` | `69c4e0d86a7b0430d8cdb78070b4c55a` |
-| FIPS-197 B | `2b7e151628aed2a6abf7158809cf4f3c` | `3243f6a8885a308d313198a2e0370734` | `3925841d02dc09fbdc118597196a0b32` |
+| C.1 | `000102030405060708090a0b0c0d0e0f` | `00112233445566778899aabbccddeeff` | `69c4e0d86a7b0430d8cdb78070b4c55a` |
+| B | `2b7e151628aed2a6abf7158809cf4f3c` | `3243f6a8885a308d313198a2e0370734` | `3925841d02dc09fbdc118597196a0b32` |
 
 - Board: bitstream built and running on the Basys 3. In the photo, LD3 (result printed) and LD4 (decryption check passed) are on, and LD8–LD15 show `0x32`, the last byte of the FIPS-197 B cipher text.
 
-![Basys 3 running the design](results/screenshots/basys3_board.jpg)
+<img src="results/screenshots/basys3_board.jpg" alt="Basys 3 running the design" width="420">
 
 Vivado behavioral simulation: [`results/screenshots/vivado_simulation.jpg`](results/screenshots/vivado_simulation.jpg)
 
