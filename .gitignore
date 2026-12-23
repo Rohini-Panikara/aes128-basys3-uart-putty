@@ -1,0 +1,27 @@
+# Vivado project and generated files (rebuild with build.tcl)
+vivado/
+.Xil/
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.gen/
+*.ip_user_files/
+*.jou
+*.log
+*.str
+*.pb
+*.dcp
+*.bit
+
+# Simulation outputs
+*.vvp
+*.vcd
+*.wdb
+*.wcfg
+
+# Editor / OS clutter
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store
